@@ -1,0 +1,71 @@
+name: Reusable Python CI
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: Versão do Python
+        required: false
+        type: string
+        default: "3.12"
+      working-directory:
+        description: Diretório do projeto Python
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Python CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ inputs.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            ${{ inputs.working-directory }}/requirements.txt
+            ${{ inputs.working-directory }}/pyproject.toml
+
+      - name: Instalar dependências (se houver)
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            echo "Instalando requirements.txt"
+            pip install -r requirements.txt
+          fi
+          if [ -f pyproject.toml ]; then
+            echo "Instalando projeto a partir do pyproject.toml"
+            pip install -e . || pip install .
+          fi
+          if [ ! -f requirements.txt ] && [ ! -f pyproject.toml ]; then
+            echo "::notice::Nenhum requirements.txt ou pyproject.toml encontrado; seguindo sem instalar dependências."
+          fi
+
+      - name: Lint com Ruff (se configurado)
+        run: |
+          if [ -f ruff.toml ] || [ -f .ruff.toml ] || grep -qs "\[tool.ruff" pyproject.toml; then
+            pip install ruff
+            ruff check .
+          else
+            echo "::notice::Ruff não configurado neste projeto; etapa de lint pulada."
+          fi
+
+      - name: Testes com pytest (se houver)
+        run: |
+          if [ -d tests ] || ls test_*.py *_test.py >/dev/null 2>&1; then
+            pip install pytest
+            python -m pytest -q
+          else
+            echo "::notice::Nenhum teste encontrado (pasta tests/ ou arquivos test_*.py); etapa de testes pulada. Funcionalidade nova deve vir com teste."
+          fi

@@ -1,0 +1,71 @@
+name: Reusable Node CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Versão do Node.js
+        required: false
+        type: string
+        default: "22"
+      working-directory:
+        description: Diretório do projeto Node
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Node CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node ${{ inputs.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+      - name: Instalar dependências
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            echo "::notice::Sem package-lock.json; usando npm install. Considere versionar o lockfile."
+            npm install
+          else
+            echo "::notice::Nenhum package.json encontrado; nada para instalar."
+          fi
+
+      - name: Lint (se houver script)
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.lint ? 0 : 1)"; then
+            npm run lint
+          else
+            echo "::notice::Script 'lint' não definido; etapa pulada."
+          fi
+
+      - name: Testes (se houver script)
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+            npm test
+          else
+            echo "::notice::Script 'test' não definido; etapa pulada. Funcionalidade nova deve vir com teste."
+          fi
+
+      - name: Build (se houver script)
+        run: |
+          if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+            npm run build
+          else
+            echo "::notice::Script 'build' não definido; etapa pulada."
+          fi

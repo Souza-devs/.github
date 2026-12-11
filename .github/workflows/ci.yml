@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validar arquivos e YAML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyYAML
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Verificar arquivos obrigatórios e sintaxe YAML/JSON
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          import yaml
+
+          required = [
+              "profile/README.md",
+              "README.md",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "SECURITY.md",
+              "SUPPORT.md",
+              "docs/README.md",
+              "docs/BRANCHING.md",
+              "docs/PULL_REQUESTS.md",
+              "docs/CI_CD.md",
+              "docs/REPOSITORY_SETTINGS.md",
+              "docs/NEW_REPOSITORY.md",
+              ".github/pull_request_template.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/ISSUE_TEMPLATE/bug_report.yml",
+              ".github/ISSUE_TEMPLATE/feature_request.yml",
+              ".github/CODEOWNERS",
+              ".github/workflows/ci.yml",
+              ".github/workflows/reusable-python-ci.yml",
+              ".github/workflows/reusable-node-ci.yml",
+              "workflow-templates/python-ci.yml",
+              "workflow-templates/python-ci.properties.json",
+              "workflow-templates/node-ci.yml",
+              "workflow-templates/node-ci.properties.json",
+              ".editorconfig",
+              ".gitignore",
+          ]
+
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              print("Arquivos obrigatórios ausentes:")
+              for path in missing:
+                  print(f"  - {path}")
+              sys.exit(1)
+          print(f"Arquivos obrigatórios presentes: {len(required)}")
+
+          yaml_files = sorted(
+              list(Path(".").rglob("*.yml")) + list(Path(".").rglob("*.yaml"))
+          )
+          for path in yaml_files:
+              with path.open(encoding="utf-8") as fh:
+                  yaml.safe_load(fh)
+              print(f"YAML ok: {path}")
+
+          json_files = sorted(Path(".").rglob("*.json"))
+          for path in json_files:
+              with path.open(encoding="utf-8") as fh:
+                  json.load(fh)
+              print(f"JSON ok: {path}")
+          PY
