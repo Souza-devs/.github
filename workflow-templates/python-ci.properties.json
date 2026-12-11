@@ -1,0 +1,6 @@
+{
+  "name": "Python CI (Souza-devs)",
+  "description": "CI padrão da Souza-devs para projetos Python: instala dependências, roda Ruff se configurado e pytest se houver testes.",
+  "iconName": "python",
+  "categories": ["Python", "Continuous integration"]
+}

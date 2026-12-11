@@ -1,0 +1,50 @@
+name: Relatar bug
+description: Algo não está funcionando como esperado
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. Preencha os campos abaixo para ajudar a
+        reproduzir e corrigir o problema. Não inclua senhas, tokens ou
+        dados pessoais.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do bug
+      description: O que aconteceu, de forma clara e objetiva.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Passos para reproduzir
+      description: Passo a passo mínimo para ver o problema.
+      placeholder: |
+        1. Executei o comando...
+        2. Cliquei em...
+        3. O erro apareceu...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria ter acontecido.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs e mensagens de erro
+      description: Cole a saída relevante (sem segredos).
+      render: shell
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Sistema operacional, versão da linguagem/runtime e versão do projeto.
+      placeholder: "Ex.: Ubuntu 24.04, Python 3.12, commit abc1234"
+    validations:
+      required: true

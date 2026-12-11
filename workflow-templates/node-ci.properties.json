@@ -1,0 +1,6 @@
+{
+  "name": "Node CI (Souza-devs)",
+  "description": "CI padrão da Souza-devs para projetos Node: npm ci e scripts lint, test e build quando existirem.",
+  "iconName": "node",
+  "categories": ["JavaScript", "Continuous integration"]
+}
