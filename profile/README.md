@@ -28,7 +28,7 @@ integração contínua.
 
 | Projeto | Descrição |
 | --- | --- |
-| [**portfolio**](https://github.com/Souza-devs/portfolio) | Portfólio pessoal de Eduardo Souza Guimarães — Engenharia de Computação (UFS), software, hardware e IA, com cenas interativas em 3D. No ar em [edsg-portifolio.vercel.app](https://edsg-portifolio.vercel.app). |
+| [**Portfólio**](https://edsg-portfolio.vercel.app) | Portfólio pessoal de Eduardo Souza Guimarães — Engenharia de Computação (UFS), software, hardware e IA, com cenas interativas em 3D. No ar em [edsg-portfolio.vercel.app](https://edsg-portfolio.vercel.app). |
 | [**.github**](https://github.com/Souza-devs/.github) | Padrões da organização: documentação, templates de issue/PR e workflows reutilizáveis de CI. |
 
 ## Fundador
