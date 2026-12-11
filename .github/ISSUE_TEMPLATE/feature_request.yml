@@ -1,0 +1,45 @@
+name: Sugerir funcionalidade
+description: Propor uma melhoria ou nova funcionalidade
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva o problema antes da solução: isso ajuda a avaliar se a
+        funcionalidade é o melhor caminho.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou necessidade
+      description: Qual dificuldade você enfrenta hoje?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Solução proposta
+      description: Como você imagina que deveria funcionar?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Outras abordagens que você avaliou e por que não servem.
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto percebido
+      options:
+        - Baixo — melhoria de conveniência
+        - Médio — facilita um fluxo frequente
+        - Alto — bloqueia um uso importante
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribuicao
+    attributes:
+      label: Contribuição
+      options:
+        - label: Posso ajudar a implementar esta funcionalidade

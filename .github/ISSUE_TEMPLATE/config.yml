@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Perfil da organização
+    url: https://github.com/Souza-devs
+    about: Conheça a Souza-devs e os projetos da organização.
+  - name: Guia de contribuição
+    url: https://github.com/Souza-devs/.github/blob/main/CONTRIBUTING.md
+    about: Fluxo de contribuição, branches, commits e pull requests.
+  - name: Relatar vulnerabilidade (privado)
+    url: https://github.com/Souza-devs/.github/blob/main/SECURITY.md
+    about: Não abra issue pública com detalhes de segurança; siga a política.
