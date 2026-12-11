@@ -10,7 +10,7 @@ integração contínua.
 
 [![Portfólio](https://img.shields.io/badge/portf%C3%B3lio-edsg--portifolio.vercel.app-101010?style=for-the-badge&logo=vercel&logoColor=white)](https://edsg-portifolio.vercel.app)
 [![Fundador](https://img.shields.io/badge/fundador-EdmSouza-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EdmSouza)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-eduardosguimaraes-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduardosguimaraes/)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-CONNECT-171717?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduardosguimaraes/)
 
 </div>
 
