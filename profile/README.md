@@ -1,8 +1,20 @@
+<div align="center">
+
 # Souza-devs
 
-Organização voltada a **projetos de software e inteligência artificial**: aplicações,
-automações e experimentos de IA aplicada desenvolvidos com processo profissional —
-documentação clara, revisão por pull request e integração contínua.
+### Projetos de software e inteligência artificial
+
+Aplicações, automações e experimentos de IA aplicada, desenvolvidos com
+processo profissional — documentação clara, revisão por pull request e
+integração contínua.
+
+[![Portfólio](https://img.shields.io/badge/portf%C3%B3lio-edsg--portifolio.vercel.app-101010?style=for-the-badge&logo=vercel&logoColor=white)](https://edsg-portifolio.vercel.app)
+[![Fundador](https://img.shields.io/badge/fundador-EdmSouza-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EdmSouza)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-eduardosguimaraes-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduardosguimaraes/)
+
+</div>
+
+---
 
 ## Áreas de foco
 
@@ -11,6 +23,13 @@ documentação clara, revisão por pull request e integração contínua.
 - **Automação** — scripts e fluxos que eliminam trabalho repetitivo.
 - **Hardware embarcado** — área de interesse e estudo, conectada à formação em
   Engenharia de Computação.
+
+## Projetos em destaque
+
+| Projeto | Descrição |
+| --- | --- |
+| [**portfolio**](https://github.com/Souza-devs/portfolio) | Portfólio pessoal de Eduardo Souza Guimarães — Engenharia de Computação (UFS), software, hardware e IA, com cenas interativas em 3D. No ar em [edsg-portifolio.vercel.app](https://edsg-portifolio.vercel.app). |
+| [**.github**](https://github.com/Souza-devs/.github) | Padrões da organização: documentação, templates de issue/PR e workflows reutilizáveis de CI. |
 
 ## Fundador
 
